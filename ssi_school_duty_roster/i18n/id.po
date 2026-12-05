@@ -1,0 +1,936 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_school_duty_roster
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: ssi_school_duty_roster
+#: code:addons/ssi_school_duty_roster/models/school_duty_position.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a duty position\n"
+"Database ID: %s\n"
+"Problem: Another duty position of this school already uses the code %s\n"
+"Solution: Change the code or select another school\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui jabatan piket\n"
+"ID Database: %s\n"
+"Masalah: Jabatan piket lain pada sekolah ini sudah memakai kode %s\n"
+"Solusi: Ubah kode atau pilih sekolah lain\n"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__name
+msgid "# Document"
+msgstr "No. Dokumen"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line__roster_id
+msgid "# Duty Roster"
+msgstr "No. Penugasan Piket"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__academic_year_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_duty_roster.school_duty_roster_view_search
+msgid "Academic Year"
+msgstr "Tahun Ajaran"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__academic_year_id
+msgid ""
+"Academic year the duty roster is made for. Selecting it fills the roster "
+"period."
+msgstr ""
+"Tahun ajaran tempat penugasan piket dibuat. Memilihnya akan mengisi periode "
+"penugasan."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__message_needaction
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__active_approval_ids
+msgid "Active Approvals"
+msgstr "Persetujuan Aktif"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__active_approver_partner_ids
+msgid "Active Partners"
+msgstr "Mitra Aktif"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__active_approver_user_ids
+msgid "Active Users"
+msgstr "Pengguna Aktif"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__activity_ids
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__activity_ids
+msgid "Activities"
+msgstr "Aktivitas"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekorasi Pengecualian Aktivitas"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__activity_state
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__activity_state
+msgid "Activity State"
+msgstr "Status Aktivitas"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon Jenis Aktivitas"
+
+#. module: ssi_school_duty_roster
+#: model:res.groups,name:ssi_school_duty_roster.school_duty_roster_all_group
+msgid "All"
+msgstr "Semua"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__allowed_policy_template_ids
+msgid "Allowed Policy Templates"
+msgstr "Templat Kebijakan yang Diizinkan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__approval_template_id
+msgid "Approval Configuration"
+msgstr "Konfigurasi Persetujuan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__approval_template_id
+msgid "Approval Template"
+msgstr "Templat Persetujuan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__approval_ids
+msgid "Approvals"
+msgstr "Persetujuan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__approve_ok
+msgid ""
+"Approve policy\n"
+"\n"
+"* If active user can see and execute 'Approve' button"
+msgstr ""
+"Kebijakan setujui\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Setujui'"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__approved
+msgid "Approved"
+msgstr "Disetujui"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_position__school_branch_id
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__school_branch_id
+msgid "Branch of the selected school, copied from the school."
+msgstr "Cabang dari sekolah yang dipilih, disalin dari sekolah."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__approve_ok
+msgid "Can Approve"
+msgstr "Dapat Menyetujui"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__cancel_ok
+msgid "Can Cancel"
+msgstr "Dapat Membatalkan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__confirm_ok
+msgid "Can Confirm"
+msgstr "Dapat Mengonfirmasi"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__done_ok
+msgid "Can Finished"
+msgstr "Dapat Diselesaikan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__manual_number_ok
+msgid "Can Input Manual Document Number"
+msgstr "Dapat Memasukkan Nomor Dokumen Manual"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__reject_ok
+msgid "Can Reject"
+msgstr "Dapat Menolak"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__restart_ok
+msgid "Can Restart"
+msgstr "Dapat Memulai Ulang"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__restart_approval_ok
+msgid "Can Restart Approval"
+msgstr "Dapat Memulai Ulang Persetujuan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__open_ok
+msgid "Can Start"
+msgstr "Dapat Memulai"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__cancel_reason_id
+msgid "Cancel Reason"
+msgstr "Alasan Pembatalan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__cancel_ok
+msgid ""
+"Cancel policy\n"
+"\n"
+"* If active user can see and execute 'Cancel' button"
+msgstr ""
+"Kebijakan batal\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Batal'"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster_line__is_vacant
+msgid ""
+"Check when nobody is assigned to this position yet. The employee is cleared "
+"when this is checked."
+msgstr ""
+"Centang bila belum ada yang ditugaskan pada jabatan ini. Karyawan akan "
+"dikosongkan saat ini dicentang."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__code
+msgid "Code"
+msgstr "Kode"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__company_id
+#: model:res.groups,name:ssi_school_duty_roster.school_duty_roster_company_group
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__company_partner_id
+msgid "Company Partner"
+msgstr "Mitra Perusahaan"
+
+#. module: ssi_school_duty_roster
+#: model:res.groups,name:ssi_school_duty_roster.school_duty_roster_company_child_group
+msgid "Company and All Child Companies"
+msgstr "Perusahaan dan Semua Anak Perusahaan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__company_id
+msgid ""
+"Company that own the document\n"
+"\n"
+"* Automatically filled with user's company.\n"
+"  Default company can be changed"
+msgstr ""
+"Perusahaan pemilik dokumen\n"
+"\n"
+"* Otomatis diisi dengan perusahaan pengguna.\n"
+"  Perusahaan default dapat diubah"
+
+#. module: ssi_school_duty_roster
+#: model:res.groups,name:ssi_school_duty_roster.school_duty_position_group
+msgid "Configurator: Duty Position"
+msgstr "Konfigurator: Jabatan Piket"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__confirm_ok
+msgid ""
+"Confirm policy\n"
+"\n"
+"* If active user can see and execute 'Confirm' button"
+msgstr ""
+"Kebijakan konfirmasi\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Konfirmasi'"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__create_uid
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__create_uid
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__create_date
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__create_date
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line__daily_hours
+msgid "Daily Hours"
+msgstr "JP per Hari"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__date_end
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line__date_end
+msgid "Date End"
+msgstr "Tanggal Selesai"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__date_start
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line__date_start
+msgid "Date Start"
+msgstr "Tanggal Mulai"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__display_name
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__display_name
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__done_ok
+msgid ""
+"Done policy\n"
+"\n"
+"* If active user can see and execute 'Done' button"
+msgstr ""
+"Kebijakan selesai\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Selesai'"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__line_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_duty_roster.school_duty_roster_view_form
+msgid "Duty Assignments"
+msgstr "Penugasan Piket"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line__position_id
+msgid "Duty Position"
+msgstr "Jabatan Piket"
+
+#. module: ssi_school_duty_roster
+#: model:ir.actions.act_window,name:ssi_school_duty_roster.school_duty_position_action
+#: model:ir.ui.menu,name:ssi_school_duty_roster.school_duty_position_menu
+msgid "Duty Positions"
+msgstr "Jabatan Piket"
+
+#. module: ssi_school_duty_roster
+#: model:ir.ui.menu,name:ssi_school_duty_roster.menu_duty_roster_configuration
+#: model:ir.ui.menu,name:ssi_school_duty_roster.menu_duty_roster_root
+msgid "Duty Roster"
+msgstr "Penugasan Piket"
+
+#. module: ssi_school_duty_roster
+#: model:ir.module.category,name:ssi_school_duty_roster.school_duty_roster_configurator_module_category
+msgid "Duty Roster - Configurator"
+msgstr "Penugasan Piket - Konfigurator"
+
+#. module: ssi_school_duty_roster
+#: model:ir.module.category,name:ssi_school_duty_roster.school_duty_roster_data_ownership_module_category
+msgid "Duty Roster - Data Ownership"
+msgstr "Penugasan Piket - Kepemilikan Data"
+
+#. module: ssi_school_duty_roster
+#: model:ir.module.category,name:ssi_school_duty_roster.school_duty_roster_workflow_module_category
+msgid "Duty Roster - Workflow"
+msgstr "Penugasan Piket - Alur Kerja"
+
+#. module: ssi_school_duty_roster
+#: model:ir.actions.act_window,name:ssi_school_duty_roster.school_duty_roster_action
+#: model:ir.ui.menu,name:ssi_school_duty_roster.school_duty_roster_menu_item
+msgid "Duty Rosters"
+msgstr "Penugasan Piket"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster_line__position_id
+msgid "Duty position of the school this line is assigned for."
+msgstr "Jabatan piket sekolah yang menjadi tujuan penugasan baris ini."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__line_ids
+msgid ""
+"Duty positions of the school with the employee assigned to each of them "
+"during the roster period."
+msgstr ""
+"Jabatan piket sekolah beserta karyawan yang ditugaskan pada masing-masing "
+"jabatan selama periode penugasan."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster_line__roster_id
+msgid "Duty roster document that owns this line."
+msgstr "Dokumen penugasan piket yang memiliki baris ini."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line__employee_id
+msgid "Employee"
+msgstr "Karyawan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster_line__employee_id
+msgid ""
+"Employee on duty. Any employee may be assigned, teacher or not. Leave empty "
+"when the position is vacant."
+msgstr ""
+"Karyawan yang bertugas piket. Karyawan mana pun dapat ditugaskan, guru "
+"maupun bukan. Biarkan kosong bila jabatan masih kosong."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster_line__date_start
+msgid "First day of the assignment. It must be inside the roster period."
+msgstr "Hari pertama penugasan. Harus berada dalam periode penugasan."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__message_channel_ids
+msgid "Followers (Channels)"
+msgstr "Pengikut (Saluran)"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Mitra)"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_position__activity_type_icon
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ikon Font Awesome, misalnya fa-tasks"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
+"Catatan bebas yang dilampirkan pada dokumen, digunakan untuk keterangan atau "
+"informasi tambahan terkait transaksi."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster_line__notes
+msgid "Free-form remarks about this assignment."
+msgstr "Keterangan bebas tentang penugasan ini."
+
+#. module: ssi_school_duty_roster
+#: model_terms:ir.ui.view,arch_db:ssi_school_duty_roster.school_duty_position_view_search
+msgid "Group By"
+msgstr "Kelompokkan Berdasarkan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__id
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__id
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_position__activity_exception_icon
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon untuk menandai aktivitas pengecualian."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_position__message_needaction
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_position__message_unread
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__message_needaction
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__message_unread
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_position__message_has_error
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__message_is_follower
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__message_is_follower
+msgid "Is Follower"
+msgstr "Adalah Pengikut"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position____last_update
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster____last_update
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line____last_update
+msgid "Last Modified on"
+msgstr "Terakhir Diubah pada"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__write_uid
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__write_uid
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__write_date
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__write_date
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster_line__date_end
+msgid "Last day of the assignment. It must be inside the roster period."
+msgstr "Hari terakhir penugasan. Harus berada dalam periode penugasan."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Lampiran Utama"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__manual_number_ok
+msgid ""
+"Manual number assignment policy\n"
+"\n"
+"* If active user can edit document number"
+msgstr ""
+"Kebijakan penomoran manual\n"
+"\n"
+"* Jika aktif, pengguna dapat mengubah nomor dokumen"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_position__active
+msgid ""
+"Master data status\n"
+"\n"
+"* Inactive data can not be selected when creating new transaction\n"
+"* Transaction with inactive master data can still be viewed\n"
+"* Set master data as inactive if master data no longger needed,\n"
+"but master data already used on transaction"
+msgstr ""
+"Status data master\n"
+"\n"
+"* Data nonaktif tidak dapat dipilih saat membuat transaksi baru\n"
+"* Transaksi dengan data master nonaktif tetap dapat dilihat\n"
+"* Atur data master sebagai nonaktif jika data master tidak lagi diperlukan,\n"
+"tetapi data master sudah digunakan pada transaksi"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_position__code
+msgid ""
+"Master data unique identifier.\n"
+"\n"
+"* Fill with '/' if You do not need unique identifier\n"
+"* Click 'Generate Code' button to automatically assign code.\n"
+"  Sequence template mush be set to perform this action\n"
+"  Only master data with '/' code will be assign automatic code"
+msgstr ""
+"Pengenal unik data master.\n"
+"\n"
+"* Isi dengan '/' jika Anda tidak memerlukan pengenal unik\n"
+"* Klik tombol 'Buat Kode' untuk menetapkan kode secara otomatis.\n"
+"  Templat urutan harus diatur untuk menjalankan tindakan ini\n"
+"  Hanya data master dengan kode '/' yang akan diberi kode otomatis"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__message_has_error
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__message_ids
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Batas Waktu Aktivitas Saya"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__need_validation
+msgid "Need Validation"
+msgstr "Perlu Validasi"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Batas Waktu Aktivitas Berikutnya"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__activity_summary
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__activity_summary
+msgid "Next Activity Summary"
+msgstr "Ringkasan Aktivitas Berikutnya"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__activity_type_id
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__activity_type_id
+msgid "Next Activity Type"
+msgstr "Jenis Aktivitas Berikutnya"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__next_approval_ids
+msgid "Next Approvals"
+msgstr "Persetujuan Berikutnya"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__note
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__note
+msgid "Note"
+msgstr "Catatan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line__notes
+msgid "Notes"
+msgstr "Catatan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah galat"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_position__message_needaction_counter
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr "Jumlah pesan yang memerlukan tindakan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_position__message_has_error_counter
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan dengan kesalahan pengiriman"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_position__message_unread_counter
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__message_unread_counter
+msgid "Number of unread messages"
+msgstr "Jumlah pesan yang belum dibaca"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+"Mitra (res.partner) yang tertaut ke perusahaan dokumen\n"
+"\n"
+"* Otomatis mengikuti 'company_id.partner_id'.\n"
+"* Digunakan untuk pelaporan/pencetakan dokumen yang memerlukan mitra\n"
+"  tingkat perusahaan, bukan mitra milik pengguna penanggung jawab."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__policy_template_id
+msgid "Policy Template"
+msgstr "Templat Kebijakan"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__reject_ok
+msgid ""
+"Reject policy\n"
+"\n"
+"* If active user can see and execute 'Reject' button"
+msgstr ""
+"Kebijakan tolak\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Tolak'"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__rejected
+msgid "Rejected"
+msgstr "Ditolak"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__user_id
+msgid "Responsible"
+msgstr "Penanggung Jawab"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__activity_user_id
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__activity_user_id
+msgid "Responsible User"
+msgstr "Pengguna Penanggung Jawab"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__restart_approval_ok
+msgid ""
+"Restart approval policy\n"
+"\n"
+"* If active user can see and execute 'Restart Approval' button"
+msgstr ""
+"Kebijakan mulai ulang persetujuan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang "
+"Persetujuan'"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__restart_ok
+msgid ""
+"Restart policy\n"
+"\n"
+"* If active user can see and execute 'Restart' button"
+msgstr ""
+"Kebijakan mulai ulang\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang'"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__reviewer_id
+msgid "Reviewer"
+msgstr "Pemeriksa"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__school_id
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__school_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_duty_roster.school_duty_position_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_school_duty_roster.school_duty_roster_view_search
+msgid "School"
+msgstr "Sekolah"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__school_branch_id
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__school_branch_id
+msgid "School Branch"
+msgstr "Cabang Sekolah"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model,name:ssi_school_duty_roster.model_school_duty_position
+msgid "School Duty Position"
+msgstr "Jabatan Piket Sekolah"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model,name:ssi_school_duty_roster.model_school_duty_roster
+msgid "School Duty Roster"
+msgstr "Penugasan Piket Sekolah"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model,name:ssi_school_duty_roster.model_school_duty_roster_line
+msgid "School Duty Roster - Line"
+msgstr "Penugasan Piket Sekolah - Baris"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_position__school_id
+msgid ""
+"School unit that owns this duty position. The code of the position is unique "
+"within this school."
+msgstr ""
+"Unit sekolah pemilik jabatan piket ini. Kode jabatan bersifat unik di dalam "
+"sekolah ini."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__school_id
+msgid "School unit the duty roster is made for."
+msgstr "Unit sekolah tempat penugasan piket dibuat."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__open_ok
+msgid ""
+"Start policy\n"
+"\n"
+"* If active user can see and execute 'Start' button"
+msgstr ""
+"Kebijakan mulai\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai'"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__state
+msgid "State"
+msgstr "Status"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_position__activity_state
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: Batas waktu sudah lewat\n"
+"Hari Ini: Tanggal aktivitas hari ini\n"
+"Terjadwal: Aktivitas mendatang."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster_line__daily_hours
+msgid "Teaching hours (JP) per day"
+msgstr "Jam pelajaran (JP) per hari"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__name
+msgid ""
+"Transaction/document number\n"
+"\n"
+"* Unique indentifer of transaction\n"
+"* Leave '/' to automatically generate number\n"
+"* Change '/' into any number/identifier to manually assign number.\n"
+"  Manual number assignment can be done in 'Draft' state\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign "
+"number.\n"
+"* Transaction with number other than '/' can not be deleted."
+msgstr ""
+"Nomor transaksi/dokumen\n"
+"\n"
+"* Pengenal unik transaksi\n"
+"* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
+"  Penetapan nomor manual dapat dilakukan dalam status 'Draf'\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' "
+"yang dapat menetapkan nomor secara manual.\n"
+"* Transaksi dengan nomor selain '/' tidak dapat dihapus."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_position__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Jenis aktivitas pengecualian yang tercatat."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__message_unread
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__message_unread
+msgid "Unread Messages"
+msgstr "Pesan yang Belum Dibaca"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr "Penghitung Pesan yang Belum Dibaca"
+
+#. module: ssi_school_duty_roster
+#: model:res.groups,name:ssi_school_duty_roster.school_duty_roster_user_group
+msgid "User"
+msgstr "Pengguna"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__user_id
+msgid ""
+"User that responsible for document\n"
+"\n"
+"* Create user can be different with responsible user\n"
+"* Automatically filled with user that initiate document creation.\n"
+"  Default responsible can be changed."
+msgstr ""
+"Pengguna yang bertanggung jawab atas dokumen\n"
+"\n"
+"* Pengguna pembuat dapat berbeda dengan pengguna penanggung jawab\n"
+"* Otomatis diisi dengan pengguna yang memulai pembuatan dokumen.\n"
+"  Penanggung jawab bawaan dapat diubah."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
+msgstr ""
+"Pengguna yang bertanggung jawab memeriksa dokumen\n"
+"\n"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan "
+"penyetuju"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__active_approver_user_ids
+msgid "Users that can approve/reject document"
+msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line__is_vacant
+msgid "Vacant"
+msgstr "Kosong"
+
+#. module: ssi_school_duty_roster
+#: model:res.groups,name:ssi_school_duty_roster.school_duty_roster_validator_group
+msgid "Validator"
+msgstr "Validator"
+
+#. module: ssi_school_duty_roster
+#: model:res.groups,name:ssi_school_duty_roster.school_duty_roster_viewer_group
+msgid "Viewer"
+msgstr "Penampil"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__website_message_ids
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__website_message_ids
+msgid "Website Messages"
+msgstr "Pesan Situs Web"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_position__website_message_ids
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__website_message_ids
+msgid "Website communication history"
+msgstr "Riwayat komunikasi situs web"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
+"Status alur kerja dokumen\n"
+"\n"
+"* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
+"* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul "
+"mixin\n"
+"  turunan (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
