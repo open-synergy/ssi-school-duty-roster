@@ -1,0 +1,376 @@
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "Duty Roster Grade Type"
+        code: "/"
+        sequence: 10
+    - step: "Create school A"
+      action: "create"
+      model: "school"
+      save_as: "school_a"
+      values:
+        name: "Duty Roster School A"
+        code: "/"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create school B"
+      action: "create"
+      model: "school"
+      save_as: "school_b"
+      values:
+        name: "Duty Roster School B"
+        code: "/"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "Duty Roster 2026/2027"
+        code: "/"
+        date_start: "2026-07-01"
+        date_end: "2027-06-30"
+    - step: "Create employee"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee"
+      values:
+        name: "Duty Roster Employee"
+    - step: "Create duty position of school A"
+      action: "create"
+      model: "school_duty_position"
+      save_as: "position_a"
+      values:
+        name: "Duty Roster Position A"
+        code: "/"
+        school_id: "REC: school_a.id"
+    - step: "Create duty position of school B"
+      action: "create"
+      model: "school_duty_position"
+      save_as: "position_b"
+      values:
+        name: "Duty Roster Position B"
+        code: "/"
+        school_id: "REC: school_b.id"
+
+scenarios:
+  - name: "Duty Roster - Academic year fills the roster period"
+    steps:
+      - step: "Pick school and academic year in the roster form"
+        action: "form"
+        model: "school_duty_roster"
+        save_as: "roster"
+        values:
+          school_id: "REC: school_a"
+          academic_year_id: "REC: year"
+      - step: "The roster period follows the academic year"
+        action: "assert"
+        target: "roster"
+        asserts:
+          date_start:
+            type: "value"
+            expected: 2026-07-01
+          date_end:
+            type: "value"
+            expected: 2027-06-30
+
+  - name: "Duty Roster - Vacant line clears the employee"
+    steps:
+      - step: "Create the roster"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster"
+        values:
+          school_id: "REC: school_a.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Fill a line then mark it vacant in the line form"
+        action: "form"
+        model: "school_duty_roster_line"
+        save_as: "line"
+        values:
+          roster_id: "REC: roster"
+          position_id: "REC: position_a"
+          employee_id: "REC: employee"
+          is_vacant: true
+          date_start: 2026-08-01
+          date_end: 2026-12-31
+      - step: "The employee is cleared"
+        action: "assert"
+        target: "line"
+        asserts:
+          is_vacant:
+            type: "value"
+            expected: true
+          employee_id:
+            type: "value"
+            operator: "is_falsy"
+
+  - name: "Duty Roster - Line constraints"
+    steps:
+      - step: "Create the roster"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster"
+        values:
+          school_id: "REC: school_a.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create a valid line"
+        action: "create"
+        model: "school_duty_roster_line"
+        save_as: "line_ok"
+        values:
+          roster_id: "REC: roster.id"
+          position_id: "REC: position_a.id"
+          employee_id: "REC: employee.id"
+          daily_hours: 4
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "A line without employee that is not vacant is rejected"
+        action: "create"
+        model: "school_duty_roster_line"
+        expect_error:
+          type: "ValidationError"
+        values:
+          roster_id: "REC: roster.id"
+          position_id: "REC: position_a.id"
+          employee_id: false
+          is_vacant: false
+          date_start: 2026-08-01
+          date_end: 2026-08-31
+      - step: "A line with dates outside the roster period is rejected"
+        action: "create"
+        model: "school_duty_roster_line"
+        expect_error:
+          type: "ValidationError"
+        values:
+          roster_id: "REC: roster.id"
+          position_id: "REC: position_a.id"
+          employee_id: "REC: employee.id"
+          date_start: 2026-06-01
+          date_end: 2026-08-31
+      - step: "A line ending before it starts is rejected"
+        action: "create"
+        model: "school_duty_roster_line"
+        expect_error:
+          type: "ValidationError"
+        values:
+          roster_id: "REC: roster.id"
+          position_id: "REC: position_a.id"
+          employee_id: "REC: employee.id"
+          date_start: 2026-09-30
+          date_end: 2026-09-01
+      - step: "A position of another school is rejected"
+        action: "create"
+        model: "school_duty_roster_line"
+        expect_error:
+          type: "ValidationError"
+        values:
+          roster_id: "REC: roster.id"
+          position_id: "REC: position_b.id"
+          employee_id: "REC: employee.id"
+          date_start: 2026-08-01
+          date_end: 2026-08-31
+
+  - name: "Duty Roster - One active roster per school and academic year"
+    steps:
+      - step: "Create the first roster"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster_first"
+        values:
+          school_id: "REC: school_a.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "A second roster of the same pair is rejected"
+        action: "create"
+        model: "school_duty_roster"
+        expect_error:
+          type: "ValidationError"
+        values:
+          school_id: "REC: school_a.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "The same academic year is accepted for school B"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster_other_school"
+        values:
+          school_id: "REC: school_b.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create a cancel reason"
+        action: "create"
+        model: "base.cancel_reason"
+        save_as: "reason"
+        values:
+          name: "Duty Roster cancel reason"
+          code: "DUTY-ROSTER-CANCEL-1"
+      - step: "Cancel the first roster through the reason wizard"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "roster_first"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: reason"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "A second roster is accepted once the first is cancelled"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster_second"
+        values:
+          school_id: "REC: school_a.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+
+  - name: "Duty Roster - Full workflow: draft to done"
+    steps:
+      - step: "Create the roster with one line"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster"
+        values:
+          school_id: "REC: school_a.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+          line_ids:
+            - - 0
+              - 0
+              - position_id: "REC: position_a.id"
+                employee_id: "REC: employee.id"
+                daily_hours: 4
+                date_start: 2026-07-01
+                date_end: 2027-06-30
+      - step: "Confirm the roster"
+        action: "call"
+        target: "roster"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the roster"
+        action: "call"
+        target: "roster"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "The number is issued when the roster opens"
+        action: "assert"
+        target: "roster"
+        asserts:
+          name:
+            type: "value"
+            operator: "not_equals"
+            expected: "/"
+      - step: "Mark the roster as done"
+        action: "call"
+        target: "roster"
+        method: "action_done"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+  - name: "Duty Roster - Reject then restart keeps the pair active"
+    steps:
+      - step: "Create the roster"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster"
+        values:
+          school_id: "REC: school_a.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Confirm the roster"
+        action: "call"
+        target: "roster"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Reject the roster"
+        action: "call"
+        target: "roster"
+        method: "action_reject_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "reject"
+      - step: "A rejected roster still blocks a second one"
+        action: "create"
+        model: "school_duty_roster"
+        expect_error:
+          type: "ValidationError"
+        values:
+          school_id: "REC: school_a.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Restart the rejected roster"
+        action: "call"
+        target: "roster"
+        method: "action_restart"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+  - name: "Duty Roster - Cancel through the reason wizard"
+    steps:
+      - step: "Create the roster"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster"
+        values:
+          school_id: "REC: school_a.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create a cancel reason"
+        action: "create"
+        model: "base.cancel_reason"
+        save_as: "reason"
+        values:
+          name: "Duty Roster cancel reason B"
+          code: "DUTY-ROSTER-CANCEL-2"
+      - step: "Cancel the roster"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "roster"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: reason"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
