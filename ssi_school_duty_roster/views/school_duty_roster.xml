@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_duty_roster_view_search" model="ir.ui.view">
+    <field name="name">school_duty_roster - search</field>
+    <field name="model">school_duty_roster</field>
+    <field
+            name="inherit_id"
+            ref="ssi_transaction_mixin.mixin_transaction_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="school_id" />
+                <field name="academic_year_id" />
+            </xpath>
+            <xpath expr="//filter[@name='grp_responsible']" position="before">
+                <filter
+                        name="grp_school"
+                        string="School"
+                        context="{'group_by':'school_id'}"
+                    />
+                <filter
+                        name="grp_academic_year"
+                        string="Academic Year"
+                        context="{'group_by':'academic_year_id'}"
+                    />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_duty_roster_view_tree" model="ir.ui.view">
+    <field name="name">school_duty_roster - tree</field>
+    <field name="model">school_duty_roster</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_tree" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="school_id" />
+                <field name="academic_year_id" />
+                <field name="date_start" optional="hide" />
+                <field name="date_end" optional="hide" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_duty_roster_view_form" model="ir.ui.view">
+    <field name="name">school_duty_roster - form</field>
+    <field name="model">school_duty_roster</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_form" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//group[@name='header_right']" position="inside">
+                <field name="school_id" options="{'no_create': True}" />
+                <field name="academic_year_id" options="{'no_create': True}" />
+                <field name="date_start" />
+                <field name="date_end" />
+            </xpath>
+            <xpath expr="//page[1]" position="before">
+                <page name="assignment" string="Duty Assignments">
+                    <field
+                            name="line_ids"
+                            nolabel="1"
+                            context="{'default_date_start': date_start, 'default_date_end': date_end}"
+                        >
+                        <tree editable="bottom">
+                            <field
+                                    name="position_id"
+                                    domain="[('school_id', '=', parent.school_id)]"
+                                    options="{'no_create': True}"
+                                />
+                            <field name="employee_id" options="{'no_create': True}" />
+                            <field name="is_vacant" />
+                            <field name="daily_hours" />
+                            <field name="date_start" />
+                            <field name="date_end" />
+                            <field name="notes" optional="hide" />
+                        </tree>
+                        <form>
+                            <group name="line_group_1">
+                                <field
+                                        name="position_id"
+                                        domain="[('school_id', '=', parent.school_id)]"
+                                    />
+                                <field name="employee_id" />
+                                <field name="is_vacant" />
+                                <field name="daily_hours" />
+                                <field name="date_start" />
+                                <field name="date_end" />
+                                <field name="notes" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_duty_roster_action" model="ir.actions.act_window">
+    <field name="name">Duty Rosters</field>
+    <field name="res_model">school_duty_roster</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="school_duty_roster_menu_item"
+        name="Duty Rosters"
+        parent="menu_duty_roster_root"
+        action="school_duty_roster_action"
+        groups="school_duty_roster_viewer_group"
+        sequence="10"
+    />
+</odoo>

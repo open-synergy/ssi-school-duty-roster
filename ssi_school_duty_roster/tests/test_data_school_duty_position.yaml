@@ -1,0 +1,91 @@
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "Duty Position Grade Type"
+        code: "/"
+        sequence: 10
+    - step: "Create school A"
+      action: "create"
+      model: "school"
+      save_as: "school_a"
+      values:
+        name: "Duty Position School A"
+        code: "/"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create school B"
+      action: "create"
+      model: "school"
+      save_as: "school_b"
+      values:
+        name: "Duty Position School B"
+        code: "/"
+        grade_type_id: "REC: grade_type.id"
+
+scenarios:
+  - name: "Duty Position - Create, same code in another school, archive"
+    steps:
+      - step: "Create a duty position of school A"
+        action: "create"
+        model: "school_duty_position"
+        save_as: "position_a"
+        values:
+          name: "Gate Duty"
+          code: "DUTY-GATE"
+          school_id: "REC: school_a.id"
+      - step: "The position keeps its school and is active"
+        action: "assert"
+        target: "position_a"
+        asserts:
+          school_id:
+            type: "m2o"
+            expected: "REC: school_a"
+          active:
+            type: "value"
+            expected: true
+      - step: "The same code is accepted in school B"
+        action: "create"
+        model: "school_duty_position"
+        save_as: "position_b"
+        values:
+          name: "Gate Duty"
+          code: "DUTY-GATE"
+          school_id: "REC: school_b.id"
+      - step: "Archive the position of school A"
+        action: "write"
+        target: "position_a"
+        values:
+          active: false
+      - step: "The position is archived"
+        action: "assert"
+        target: "position_a"
+        asserts:
+          active:
+            type: "value"
+            expected: false
+
+  - name: "Duty Position - Same code in the same school is rejected"
+    steps:
+      - step: "Create a duty position of school A"
+        action: "create"
+        model: "school_duty_position"
+        save_as: "position_a"
+        values:
+          name: "Canteen Duty"
+          code: "DUTY-CANTEEN"
+          school_id: "REC: school_a.id"
+      - step: "A second position with the same code in school A is rejected"
+        action: "create"
+        model: "school_duty_position"
+        expect_error:
+          type: "UserError"
+        values:
+          name: "Canteen Duty Copy"
+          code: "DUTY-CANTEEN"
+          school_id: "REC: school_a.id"
