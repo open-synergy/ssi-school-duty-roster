@@ -143,6 +143,8 @@ scenarios:
         values:
           roster_id: "REC: roster.id"
           position_id: "REC: position_a.id"
+          employee_id: false
+          is_vacant: false
           date_start: 2026-08-01
           date_end: 2026-08-31
       - step: "A line with dates outside the roster period is rejected"

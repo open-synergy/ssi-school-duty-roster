@@ -14,12 +14,17 @@ class TestUiSchoolDutyPosition(HttpSavepointCase):
 
     @classmethod
     def setUpClass(cls):
-        """Create the school every tour picks from or works on.
+        """Grant the configurator group and create the tour fixtures.
 
-        ``base.user_admin`` belongs to the configurator group of the
-        duty position, so it can run every tour below.
+        The Duty Positions menu is gated by the configurator group,
+        which has no members by default, so ``base.user_admin`` is added
+        to it. Without it the tours die on their first step because the
+        menu is never rendered.
         """
         super().setUpClass()
+        cls.env.ref("ssi_school_duty_roster.school_duty_position_group").sudo().write(
+            {"users": [(4, cls.env.ref("base.user_admin").id)]}
+        )
         cls.grade_type = cls.env["school_grade_type"].create(
             {"name": "Tour DP Grade Type", "code": "/", "sequence": 10}
         )
