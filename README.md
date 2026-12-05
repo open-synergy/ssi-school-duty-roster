@@ -17,7 +17,11 @@ SSI School Duty Roster: school duty positions and yearly duty roster per school
 
 [//]: # (addons)
 
-This part will be replaced when running the oca-gen-addons-table script from OCA/maintainer-tools.
+Available addons
+----------------
+addon | version | maintainers | summary
+--- | --- | --- | ---
+[ssi_school_duty_roster](ssi_school_duty_roster/) | 14.0.1.0.1 |  | School - Duty Roster
 
 [//]: # (end addons)
 
