@@ -168,15 +168,18 @@ class SchoolDutyRoster(models.Model):
         """
         for record in self.sudo():
             if not record._check_roster_unique_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update a duty roster
 Database ID: %s
 Problem: This school already has a duty roster for this academic year
 Solution: Cancel the other roster first or select another academic year
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     @ssi_decorator.insert_on_form_view()
     def _insert_form_element(self, view_arch):

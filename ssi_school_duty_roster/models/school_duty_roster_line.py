@@ -84,15 +84,18 @@ class SchoolDutyRosterLine(models.Model):
         """
         for record in self.sudo():
             if not record._check_employee_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update a duty roster line
 Database ID: %s
 Problem: The line has no employee and is not marked as vacant
 Solution: Select an employee or check Vacant
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_date_order_condition(self):
         """Tell whether the assignment ends on or after its start.
@@ -112,15 +115,18 @@ Solution: Select an employee or check Vacant
         """
         for record in self.sudo():
             if not record._check_date_order_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update a duty roster line
 Database ID: %s
 Problem: Date End is earlier than Date Start
 Solution: Set Date End on or after Date Start
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_date_in_period_condition(self):
         """Tell whether the assignment lies inside the roster period.
@@ -143,15 +149,18 @@ Solution: Set Date End on or after Date Start
         """
         for record in self.sudo():
             if not record._check_date_in_period_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update a duty roster line
 Database ID: %s
 Problem: The assignment dates are outside the roster period
 Solution: Set dates inside the period of the duty roster
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_position_school_condition(self):
         """Tell whether the position belongs to the school of the roster.
@@ -169,12 +178,15 @@ Solution: Set dates inside the period of the duty roster
         """
         for record in self.sudo():
             if not record._check_position_school_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update a duty roster line
 Database ID: %s
 Problem: The duty position belongs to another school
 Solution: Select a duty position of the school of the roster
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
