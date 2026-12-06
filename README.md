@@ -21,7 +21,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
-[ssi_school_duty_roster](ssi_school_duty_roster/) | 14.0.1.0.3 |  | School - Duty Roster
+[ssi_school_duty_roster](ssi_school_duty_roster/) | 14.0.1.0.4 |  | School - Duty Roster
 
 [//]: # (end addons)
 
