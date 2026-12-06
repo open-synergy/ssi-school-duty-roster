@@ -31,6 +31,86 @@ msgstr ""
 "Solusi: Ubah kode atau pilih sekolah lain\n"
 
 #. module: ssi_school_duty_roster
+#: code:addons/ssi_school_duty_roster/models/school_duty_roster.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a duty roster\n"
+"Database ID: %s\n"
+"Problem: This school already has a duty roster for this academic year\n"
+"Solution: Cancel the other roster first or select another academic year\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui penugasan piket\n"
+"ID Database: %s\n"
+"Masalah: Sekolah ini sudah memiliki penugasan piket untuk tahun ajaran ini\n"
+"Solusi: Batalkan penugasan piket lainnya terlebih dahulu atau pilih tahun ajaran lain\n"
+
+#. module: ssi_school_duty_roster
+#: code:addons/ssi_school_duty_roster/models/school_duty_roster_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a duty roster line\n"
+"Database ID: %s\n"
+"Problem: Date End is earlier than Date Start\n"
+"Solution: Set Date End on or after Date Start\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui baris penugasan piket\n"
+"ID Database: %s\n"
+"Masalah: Tanggal Selesai lebih awal dari Tanggal Mulai\n"
+"Solusi: Atur Tanggal Selesai pada atau setelah Tanggal Mulai\n"
+
+#. module: ssi_school_duty_roster
+#: code:addons/ssi_school_duty_roster/models/school_duty_roster_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a duty roster line\n"
+"Database ID: %s\n"
+"Problem: The assignment dates are outside the roster period\n"
+"Solution: Set dates inside the period of the duty roster\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui baris penugasan piket\n"
+"ID Database: %s\n"
+"Masalah: Tanggal penugasan berada di luar periode penugasan piket\n"
+"Solusi: Atur tanggal di dalam periode penugasan piket\n"
+
+#. module: ssi_school_duty_roster
+#: code:addons/ssi_school_duty_roster/models/school_duty_roster_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a duty roster line\n"
+"Database ID: %s\n"
+"Problem: The duty position belongs to another school\n"
+"Solution: Select a duty position of the school of the roster\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui baris penugasan piket\n"
+"ID Database: %s\n"
+"Masalah: Jabatan piket milik sekolah lain\n"
+"Solusi: Pilih jabatan piket dari sekolah penugasan piket\n"
+
+#. module: ssi_school_duty_roster
+#: code:addons/ssi_school_duty_roster/models/school_duty_roster_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a duty roster line\n"
+"Database ID: %s\n"
+"Problem: The line has no employee and is not marked as vacant\n"
+"Solution: Select an employee or check Vacant\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui baris penugasan piket\n"
+"ID Database: %s\n"
+"Masalah: Baris tidak memiliki karyawan dan tidak ditandai Kosong\n"
+"Solusi: Pilih karyawan atau centang Kosong\n"
+
+#. module: ssi_school_duty_roster
 #: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__name
 msgid "# Document"
 msgstr "No. Dokumen"
