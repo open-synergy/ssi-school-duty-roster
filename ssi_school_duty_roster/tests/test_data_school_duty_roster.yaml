@@ -140,6 +140,7 @@ scenarios:
         model: "school_duty_roster_line"
         expect_error:
           type: "ValidationError"
+          message_contains: "The line has no employee and is not marked as vacant"
         values:
           roster_id: "REC: roster.id"
           position_id: "REC: position_a.id"
@@ -152,6 +153,7 @@ scenarios:
         model: "school_duty_roster_line"
         expect_error:
           type: "ValidationError"
+          message_contains: "The assignment dates are outside the roster period"
         values:
           roster_id: "REC: roster.id"
           position_id: "REC: position_a.id"
@@ -163,6 +165,7 @@ scenarios:
         model: "school_duty_roster_line"
         expect_error:
           type: "ValidationError"
+          message_contains: "Date End is earlier than Date Start"
         values:
           roster_id: "REC: roster.id"
           position_id: "REC: position_a.id"
@@ -174,6 +177,7 @@ scenarios:
         model: "school_duty_roster_line"
         expect_error:
           type: "ValidationError"
+          message_contains: "The duty position belongs to another school"
         values:
           roster_id: "REC: roster.id"
           position_id: "REC: position_b.id"
@@ -197,6 +201,8 @@ scenarios:
         model: "school_duty_roster"
         expect_error:
           type: "ValidationError"
+          message_contains:
+            "This school already has a duty roster for this academic year"
         values:
           school_id: "REC: school_a.id"
           academic_year_id: "REC: year.id"
@@ -329,6 +335,8 @@ scenarios:
         model: "school_duty_roster"
         expect_error:
           type: "ValidationError"
+          message_contains:
+            "This school already has a duty roster for this academic year"
         values:
           school_id: "REC: school_a.id"
           academic_year_id: "REC: year.id"
