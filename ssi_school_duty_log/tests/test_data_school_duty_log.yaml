@@ -1,0 +1,591 @@
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "Duty Log Grade Type"
+        code: "/"
+        sequence: 10
+    - step: "Create academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "Duty Log 2026/2027"
+        code: "/"
+        date_start: "2026-07-01"
+        date_end: "2027-06-30"
+    - step: "Create job position"
+      action: "create"
+      model: "hr.job"
+      save_as: "job"
+      values:
+        name: "Duty Log Job"
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "department"
+      values:
+        name: "Duty Log Department"
+    - step: "Create calendar with two slots per working day"
+      action: "create"
+      model: "resource.calendar"
+      save_as: "calendar"
+      values:
+        name: "Duty Log Two Slots Calendar"
+        tz: "Asia/Jakarta"
+
+scenarios:
+  - name: "Duty Log - Opened roster creates one log per working day"
+    steps:
+      - step: "Create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "Duty Log School Formation"
+          code: "/"
+          grade_type_id: "REC: grade_type.id"
+      - step: "Create duty position"
+        action: "create"
+        model: "school_duty_position"
+        save_as: "position"
+        values:
+          name: "Duty Log Position Formation"
+          code: "/"
+          school_id: "REC: school.id"
+      - step: "Create employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee"
+        values:
+          name: "Duty Log Formation Employee"
+          tz: "Asia/Jakarta"
+          job_id: "REC: job.id"
+          department_id: "REC: department.id"
+      - step: "Create the timesheet of the week 2026-08-03"
+        action: "create"
+        model: "hr.timesheet"
+        save_as: "timesheet_1"
+        values:
+          employee_id: "REC: employee.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-09
+          working_schedule_id: "REC: calendar.id"
+      - step: "Build the schedule slots of the first week"
+        action: "call"
+        target: "timesheet_1"
+        method: "action_compute_schedule"
+      - step: "Create the roster with an employee line and a vacant line"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster"
+        values:
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+          line_ids:
+            - - 0
+              - 0
+              - position_id: "REC: position.id"
+                employee_id: "REC: employee.id"
+                daily_hours: 4
+                date_start: 2026-08-03
+                date_end: 2026-08-16
+            - - 0
+              - 0
+              - position_id: "REC: position.id"
+                is_vacant: true
+                daily_hours: 2
+                date_start: 2026-08-03
+                date_end: 2026-08-16
+      - step: "Nothing is created while the roster is a draft"
+        action: "search"
+        model: "school_duty_log"
+        domain:
+          - ["roster_id", "=", "REC: roster.id"]
+        save_as: "logs_draft"
+        expect_count: 0
+      - step: "Confirm the roster"
+        action: "call"
+        target: "roster"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the roster"
+        action: "call"
+        target: "roster"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "One log per scheduled day, the second week has no schedule"
+        action: "search"
+        model: "school_duty_log"
+        domain:
+          - ["roster_id", "=", "REC: roster.id"]
+        save_as: "logs_week_1"
+        expect_count: 5
+      - step: "The roster counts its logs"
+        action: "assert"
+        target: "roster"
+        asserts:
+          duty_log_count:
+            type: "value"
+            expected: 5
+      - step: "Find the log of the first day"
+        action: "search"
+        model: "school_duty_log"
+        domain:
+          - ["roster_id", "=", "REC: roster.id"]
+          - ["date", "=", "2026-08-03"]
+        save_as: "log_first_day"
+        expect_count: 1
+      - step: "The log copies the assignment"
+        action: "assert"
+        target: "log_first_day"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+          daily_hours:
+            type: "value"
+            expected: 4
+          position_id:
+            type: "m2o"
+            expected: "REC: position"
+          employee_id:
+            type: "m2o"
+            expected: "REC: employee"
+          school_id:
+            type: "m2o"
+            expected: "REC: school"
+      - step: "Create the timesheet of the week 2026-08-10"
+        action: "create"
+        model: "hr.timesheet"
+        save_as: "timesheet_2"
+        values:
+          employee_id: "REC: employee.id"
+          date_start: 2026-08-10
+          date_end: 2026-08-16
+          working_schedule_id: "REC: calendar.id"
+      - step: "Build the schedule slots of the second week"
+        action: "call"
+        target: "timesheet_2"
+        method: "action_compute_schedule"
+      - step: "The second week logs are created"
+        action: "search"
+        model: "school_duty_log"
+        domain:
+          - ["roster_id", "=", "REC: roster.id"]
+        save_as: "logs_week_2"
+        expect_count: 10
+      - step: "Build the schedule of the first week again"
+        action: "call"
+        target: "timesheet_1"
+        method: "action_compute_schedule"
+      - step: "Create the missing logs again"
+        action: "call"
+        target: "roster"
+        method: "_create_duty_log"
+      - step: "Nothing is duplicated"
+        action: "search"
+        model: "school_duty_log"
+        domain:
+          - ["roster_id", "=", "REC: roster.id"]
+        save_as: "logs_again"
+        expect_count: 10
+
+  - name: "Duty Log - Schedule of an employee outside the roster creates nothing"
+    steps:
+      - step: "Create employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee"
+        values:
+          name: "Duty Log Outsider Employee"
+          tz: "Asia/Jakarta"
+          job_id: "REC: job.id"
+          department_id: "REC: department.id"
+      - step: "Create the timesheet"
+        action: "create"
+        model: "hr.timesheet"
+        save_as: "timesheet"
+        values:
+          employee_id: "REC: employee.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-09
+          working_schedule_id: "REC: calendar.id"
+      - step: "Build the schedule slots"
+        action: "call"
+        target: "timesheet"
+        method: "action_compute_schedule"
+      - step: "The employee has no duty log"
+        action: "search"
+        model: "school_duty_log"
+        domain:
+          - ["employee_id", "=", "REC: employee.id"]
+        save_as: "logs"
+        expect_count: 0
+
+  - name: "Duty Log - Cancelled roster cancels the unfinished logs"
+    steps:
+      - step: "Create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "Duty Log School Cancel"
+          code: "/"
+          grade_type_id: "REC: grade_type.id"
+      - step: "Create duty position"
+        action: "create"
+        model: "school_duty_position"
+        save_as: "position"
+        values:
+          name: "Duty Log Position Cancel"
+          code: "/"
+          school_id: "REC: school.id"
+      - step: "Create employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee"
+        values:
+          name: "Duty Log Cancel Employee"
+          tz: "Asia/Jakarta"
+          job_id: "REC: job.id"
+          department_id: "REC: department.id"
+      - step: "Create the timesheet"
+        action: "create"
+        model: "hr.timesheet"
+        save_as: "timesheet"
+        values:
+          employee_id: "REC: employee.id"
+          date_start: 2026-08-03
+          date_end: 2026-08-09
+          working_schedule_id: "REC: calendar.id"
+      - step: "Build the schedule slots"
+        action: "call"
+        target: "timesheet"
+        method: "action_compute_schedule"
+      - step: "Create the roster"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster"
+        values:
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+          line_ids:
+            - - 0
+              - 0
+              - position_id: "REC: position.id"
+                employee_id: "REC: employee.id"
+                daily_hours: 4
+                date_start: 2026-08-03
+                date_end: 2026-08-07
+      - step: "Confirm the roster"
+        action: "call"
+        target: "roster"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the roster"
+        action: "call"
+        target: "roster"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Find the log of the first day"
+        action: "search"
+        model: "school_duty_log"
+        domain:
+          - ["roster_id", "=", "REC: roster.id"]
+          - ["date", "=", "2026-08-03"]
+        save_as: "log_done"
+        expect_count: 1
+      - step: "The duty officer writes the note"
+        action: "write"
+        target: "log_done"
+        values:
+          note: "Gate duty carried out"
+      - step: "The duty officer confirms the log"
+        action: "call"
+        target: "log_done"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "The validator approves the log"
+        action: "call"
+        target: "log_done"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Create a cancel reason"
+        action: "create"
+        model: "base.cancel_reason"
+        save_as: "reason"
+        values:
+          name: "Duty Log cancel reason"
+          code: "DUTY-LOG-CANCEL-1"
+      - step: "Cancel the roster through the reason wizard"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "roster"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: reason"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "The unfinished logs are cancelled"
+        action: "search"
+        model: "school_duty_log"
+        domain:
+          - ["roster_id", "=", "REC: roster.id"]
+          - ["state", "=", "cancel"]
+        save_as: "logs_cancel"
+        expect_count: 4
+      - step: "The finished log stays done"
+        action: "assert"
+        target: "log_done"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+          name:
+            type: "value"
+            operator: "not_equals"
+            expected: "/"
+
+  - name: "Duty Log - Log without roster: confirm, approve, reject, restart"
+    steps:
+      - step: "Create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "Duty Log School Manual"
+          code: "/"
+          grade_type_id: "REC: grade_type.id"
+      - step: "Create duty position"
+        action: "create"
+        model: "school_duty_position"
+        save_as: "position"
+        values:
+          name: "Duty Log Position Manual"
+          code: "/"
+          school_id: "REC: school.id"
+      - step: "Create employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee"
+        values:
+          name: "Duty Log Manual Employee"
+      - step: "Create the log by hand"
+        action: "create"
+        model: "school_duty_log"
+        save_as: "log_one"
+        values:
+          school_id: "REC: school.id"
+          position_id: "REC: position.id"
+          employee_id: "REC: employee.id"
+          date: 2026-09-01
+          daily_hours: 3
+      - step: "The duty officer writes the note"
+        action: "write"
+        target: "log_one"
+        values:
+          note: "Replacement officer"
+      - step: "Confirm"
+        action: "call"
+        target: "log_one"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve"
+        action: "call"
+        target: "log_one"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "The manual log has no roster"
+        action: "assert"
+        target: "log_one"
+        asserts:
+          roster_id:
+            type: "value"
+            operator: "is_falsy"
+          note:
+            type: "value"
+            expected: "Replacement officer"
+      - step: "Create a second log by hand"
+        action: "create"
+        model: "school_duty_log"
+        save_as: "log_two"
+        values:
+          school_id: "REC: school.id"
+          position_id: "REC: position.id"
+          employee_id: "REC: employee.id"
+          date: 2026-09-02
+      - step: "Confirm the second log"
+        action: "call"
+        target: "log_two"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Reject the second log"
+        action: "call"
+        target: "log_two"
+        method: "action_reject_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "reject"
+      - step: "Restart the second log"
+        action: "call"
+        target: "log_two"
+        method: "action_restart"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Create another school"
+        action: "create"
+        model: "school"
+        save_as: "school_other"
+        values:
+          name: "Duty Log School Other"
+          code: "/"
+          grade_type_id: "REC: grade_type.id"
+      - step: "A position of another school is rejected"
+        action: "create"
+        model: "school_duty_log"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "The duty position belongs to another school"
+        values:
+          school_id: "REC: school_other.id"
+          position_id: "REC: position.id"
+          employee_id: "REC: employee.id"
+          date: 2026-09-03
+
+  - name: "Duty Log - Access of the plain user and approval rights"
+    steps:
+      - step: "Create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "Duty Log School Access"
+          code: "/"
+          grade_type_id: "REC: grade_type.id"
+      - step: "Create duty position"
+        action: "create"
+        model: "school_duty_position"
+        save_as: "position"
+        values:
+          name: "Duty Log Position Access"
+          code: "/"
+          school_id: "REC: school.id"
+      - step: "Create employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee"
+        values:
+          name: "Duty Log Access Employee"
+      - step: "Create a user with only the duty log User group"
+        action: "create"
+        model: "res.users"
+        save_as: "user_duty"
+        values:
+          name: "Duty Log Access User"
+          login: "duty_log_access_user"
+          password: "Dut7-Log-Access-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school_duty_log.school_duty_log_user_group"
+      - step: "Create the log of the user"
+        action: "create"
+        model: "school_duty_log"
+        save_as: "log_mine"
+        values:
+          school_id: "REC: school.id"
+          position_id: "REC: position.id"
+          employee_id: "REC: employee.id"
+          date: 2026-09-07
+          user_id: "REC: user_duty.id"
+      - step: "Create the log of somebody else"
+        action: "create"
+        model: "school_duty_log"
+        save_as: "log_other"
+        values:
+          school_id: "REC: school.id"
+          position_id: "REC: position.id"
+          employee_id: "REC: employee.id"
+          date: 2026-09-08
+          user_id: "REF: base.user_admin"
+      - step: "The user sees only the log where he is responsible"
+        action: "search"
+        model: "school_duty_log"
+        as_user: "user_duty"
+        domain:
+          - ["position_id", "=", "REC: position.id"]
+        save_as: "visible_logs"
+        expect_count: 1
+      - step: "The user confirms his own log"
+        action: "call"
+        target: "log_mine"
+        method: "action_confirm"
+        as_user: "user_duty"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "The user without the validator group cannot approve"
+        action: "call"
+        target: "log_mine"
+        method: "action_approve_approval"
+        as_user: "user_duty"
+        expect_error:
+          type: "UserError"
+          message_contains: "Document is not allowed to approve"

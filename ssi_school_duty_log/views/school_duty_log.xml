@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_duty_log_view_search" model="ir.ui.view">
+    <field name="name">school_duty_log - search</field>
+    <field name="model">school_duty_log</field>
+    <field
+            name="inherit_id"
+            ref="ssi_transaction_mixin.mixin_transaction_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="school_id" />
+                <field name="employee_id" />
+                <field name="position_id" />
+                <field name="roster_id" />
+                <field name="date" />
+            </xpath>
+            <xpath expr="//filter[@name='grp_responsible']" position="before">
+                <filter
+                        name="grp_school"
+                        string="School"
+                        context="{'group_by':'school_id'}"
+                    />
+                <filter
+                        name="grp_employee"
+                        string="Employee"
+                        context="{'group_by':'employee_id'}"
+                    />
+                <filter name="grp_date" string="Date" context="{'group_by':'date'}" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_duty_log_view_tree" model="ir.ui.view">
+    <field name="name">school_duty_log - tree</field>
+    <field name="model">school_duty_log</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_tree" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="school_id" />
+                <field name="employee_id" />
+                <field name="position_id" />
+                <field name="date" />
+                <field name="daily_hours" optional="hide" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_duty_log_view_form" model="ir.ui.view">
+    <field name="name">school_duty_log - form</field>
+    <field name="model">school_duty_log</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_form" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//group[@name='header_right']" position="inside">
+                <field name="school_id" options="{'no_create': True}" />
+                <field
+                        name="position_id"
+                        domain="[('school_id', '=', school_id)]"
+                        options="{'no_create': True}"
+                    />
+                <field name="employee_id" options="{'no_create': True}" />
+                <field name="date" />
+                <field name="daily_hours" />
+            </xpath>
+            <xpath expr="//group[@name='header_center']" position="inside">
+                <field
+                        name="roster_id"
+                        attrs="{'invisible': [('roster_id', '=', False)]}"
+                    />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_duty_log_action" model="ir.actions.act_window">
+    <field name="name">Daily Duties</field>
+    <field name="res_model">school_duty_log</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="school_duty_log_menu_item"
+        name="Daily Duties"
+        parent="ssi_school_duty_roster.menu_duty_roster_root"
+        action="school_duty_log_action"
+        groups="school_duty_log_viewer_group"
+        sequence="20"
+    />
+</odoo>

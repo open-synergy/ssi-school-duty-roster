@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_duty_roster_view_form" model="ir.ui.view">
+    <field name="name">school_duty_roster - form (duty log)</field>
+    <field name="model">school_duty_roster</field>
+    <field
+            name="inherit_id"
+            ref="ssi_school_duty_roster.school_duty_roster_view_form"
+        />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                        name="%(school_duty_log_action)d"
+                        type="action"
+                        class="oe_stat_button"
+                        icon="fa-calendar-check-o"
+                        context="{'search_default_roster_id': active_id}"
+                        groups="ssi_school_duty_log.school_duty_log_viewer_group"
+                    >
+                    <field
+                            name="duty_log_count"
+                            widget="statinfo"
+                            string="Daily Duties"
+                        />
+                </button>
+            </xpath>
+        </data>
+    </field>
+</record>
+</odoo>
