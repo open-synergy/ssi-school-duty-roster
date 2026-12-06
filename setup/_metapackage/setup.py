@@ -8,6 +8,7 @@ setuptools.setup(
     description="Meta package for open-synergy-ssi-school-duty-roster Odoo addons",
     version=version,
     install_requires=[
+        'odoo14-addon-ssi_school_duty_log',
         'odoo14-addon-ssi_school_duty_roster',
     ],
     classifiers=[
