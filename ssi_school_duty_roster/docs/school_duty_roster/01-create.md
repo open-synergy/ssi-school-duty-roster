@@ -35,6 +35,7 @@
      nobody is assigned yet.
    - **Vacant**: Check when the position has no employee. The employee is cleared.
    - **Daily Hours**: Enter the teaching hours (JP) per day.
+   - **Duty Days per Week**: Enter the number of duty days per week, from 0 to 7.
    - **Date Start** _(required)_: Automatically filled from the roster. It must be
      inside the roster period.
    - **Date End** _(required)_: Automatically filled from the roster. It must be inside

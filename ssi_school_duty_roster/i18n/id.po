@@ -53,6 +53,22 @@ msgid ""
 "\n"
 "Context: Create or update a duty roster line\n"
 "Database ID: %s\n"
+"Problem: Duty Days per Week is outside the range 0 to 7\n"
+"Solution: Set Duty Days per Week between 0 and 7\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui baris penugasan piket\n"
+"ID Database: %s\n"
+"Masalah: Hari Piket per Minggu di luar rentang 0 sampai 7\n"
+"Solusi: Atur Hari Piket per Minggu antara 0 dan 7\n"
+
+#. module: ssi_school_duty_roster
+#: code:addons/ssi_school_duty_roster/models/school_duty_roster_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a duty roster line\n"
+"Database ID: %s\n"
 "Problem: Date End is earlier than Date Start\n"
 "Solution: Set Date End on or after Date Start\n"
 msgstr ""
@@ -1014,3 +1030,17 @@ msgstr ""
 "* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul "
 "mixin\n"
 "  turunan (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line__weekly_duty_days
+msgid "Duty Days per Week"
+msgstr "Hari Piket per Minggu"
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster_line__weekly_duty_days
+msgid ""
+"Number of duty days of the employee per week on this line. Used to compute "
+"the weekly duty load (days x Daily Hours)."
+msgstr ""
+"Jumlah hari piket pegawai per minggu pada baris ini. Dipakai menghitung "
+"beban piket mingguan (hari x JP per Hari)."

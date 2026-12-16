@@ -9,7 +9,8 @@ School - Duty Roster
 Duty roster of a school per academic year. A roster assigns employees to
 the duty positions of the school (for example homeroom teacher or
 curriculum coordinator) for a period, with the daily teaching hours (JP)
-of each assignment, and a position can be left vacant. Only one active
+and the number of duty days per week of each assignment, and a position
+can be left vacant. Only one active
 roster can exist per school and academic year, and the roster is
 approved through multiple approval before it is used.
 
