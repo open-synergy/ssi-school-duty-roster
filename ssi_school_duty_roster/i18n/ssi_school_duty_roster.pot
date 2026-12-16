@@ -53,6 +53,17 @@ msgid ""
 "\n"
 "Context: Create or update a duty roster line\n"
 "Database ID: %s\n"
+"Problem: Duty Days per Week is outside the range 0 to 7\n"
+"Solution: Set Duty Days per Week between 0 and 7\n"
+msgstr ""
+
+#. module: ssi_school_duty_roster
+#: code:addons/ssi_school_duty_roster/models/school_duty_roster_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update a duty roster line\n"
+"Database ID: %s\n"
 "Problem: The assignment dates are outside the roster period\n"
 "Solution: Set dates inside the period of the duty roster\n"
 msgstr ""
@@ -363,6 +374,11 @@ msgid "Duty Assignments"
 msgstr ""
 
 #. module: ssi_school_duty_roster
+#: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line__weekly_duty_days
+msgid "Duty Days per Week"
+msgstr ""
+
+#. module: ssi_school_duty_roster
 #: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster_line__position_id
 msgid "Duty Position"
 msgstr ""
@@ -642,6 +658,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_position__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_school_duty_roster.field_school_duty_roster__message_needaction_counter
 msgid "Number of Actions"
+msgstr ""
+
+#. module: ssi_school_duty_roster
+#: model:ir.model.fields,help:ssi_school_duty_roster.field_school_duty_roster_line__weekly_duty_days
+msgid ""
+"Number of duty days of the employee per week on this line. Used to compute "
+"the weekly duty load (days x Daily Hours)."
 msgstr ""
 
 #. module: ssi_school_duty_roster
