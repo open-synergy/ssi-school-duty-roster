@@ -185,6 +185,81 @@ scenarios:
           date_start: 2026-08-01
           date_end: 2026-08-31
 
+  - name: "Duty Roster - Line weekly duty days"
+    steps:
+      - step: "Create the roster"
+        action: "create"
+        model: "school_duty_roster"
+        save_as: "roster"
+        values:
+          school_id: "REC: school_a.id"
+          academic_year_id: "REC: year.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+      - step: "Create a line with three duty days per week"
+        action: "create"
+        model: "school_duty_roster_line"
+        save_as: "line_three"
+        values:
+          roster_id: "REC: roster.id"
+          position_id: "REC: position_a.id"
+          employee_id: "REC: employee.id"
+          weekly_duty_days: 3
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+        asserts:
+          weekly_duty_days:
+            type: "value"
+            expected: 3
+      - step: "A line without an explicit value defaults to zero"
+        action: "create"
+        model: "school_duty_roster_line"
+        save_as: "line_default"
+        values:
+          roster_id: "REC: roster.id"
+          position_id: "REC: position_a.id"
+          employee_id: "REC: employee.id"
+          date_start: 2026-07-01
+          date_end: 2027-06-30
+        asserts:
+          weekly_duty_days:
+            type: "value"
+            expected: 0
+      - step: "Seven duty days per week is accepted"
+        action: "write"
+        target: "line_default"
+        values:
+          weekly_duty_days: 7
+        asserts:
+          weekly_duty_days:
+            type: "value"
+            expected: 7
+      - step: "Zero duty days per week is accepted"
+        action: "write"
+        target: "line_default"
+        values:
+          weekly_duty_days: 0
+        asserts:
+          weekly_duty_days:
+            type: "value"
+            expected: 0
+      - step: "A negative value is rejected"
+        action: "write"
+        target: "line_default"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Duty Days per Week is outside the range 0 to 7"
+        values:
+          weekly_duty_days: -1
+      - step: "Eight duty days per week is rejected"
+        action: "write"
+        target: "line_default"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Duty Days per Week is outside the range 0 to 7"
+        values:
+          weekly_duty_days: 8
+
   - name: "Duty Roster - One active roster per school and academic year"
     steps:
       - step: "Create the first roster"

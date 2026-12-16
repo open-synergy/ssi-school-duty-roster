@@ -190,6 +190,11 @@ odoo.define("ssi_school_duty_roster.school_duty_roster_tour", function (require)
                     run: "text 4",
                 },
                 {
+                    content: "Fill in the Duty Days per Week",
+                    trigger: ".o_selected_row .o_field_widget[name='weekly_duty_days']",
+                    run: "text 3",
+                },
+                {
                     // Leaving the row commits the last cell; "press Tab"
                     // would open a new empty row and leave the form dirty.
                     content: "Open the Note tab to commit the line",

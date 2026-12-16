@@ -79,6 +79,7 @@
                             <field name="employee_id" options="{'no_create': True}" />
                             <field name="is_vacant" />
                             <field name="daily_hours" />
+                            <field name="weekly_duty_days" />
                             <field name="date_start" />
                             <field name="date_end" />
                             <field name="notes" optional="hide" />
@@ -92,6 +93,7 @@
                                 <field name="employee_id" />
                                 <field name="is_vacant" />
                                 <field name="daily_hours" />
+                                <field name="weekly_duty_days" />
                                 <field name="date_start" />
                                 <field name="date_end" />
                                 <field name="notes" />

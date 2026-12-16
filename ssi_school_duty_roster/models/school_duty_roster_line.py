@@ -47,6 +47,13 @@ class SchoolDutyRosterLine(models.Model):
         string="Daily Hours",
         help="Teaching hours (JP) per day",
     )
+    weekly_duty_days = fields.Integer(
+        string="Duty Days per Week",
+        default=0,
+        help="Number of duty days of the employee per week on this "
+        "line. Used to compute the weekly duty load (days x Daily "
+        "Hours).",
+    )
     date_start = fields.Date(
         string="Date Start",
         required=True,
@@ -91,6 +98,35 @@ Context: Create or update a duty roster line
 Database ID: %s
 Problem: The line has no employee and is not marked as vacant
 Solution: Select an employee or check Vacant
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    def _check_weekly_duty_days_condition(self):
+        """Tell whether the weekly duty days is between 0 and 7.
+
+        :return: True when valid; never raises
+        """
+        self.ensure_one()
+        return 0 <= self.weekly_duty_days <= 7
+
+    @api.constrains("weekly_duty_days")
+    def _check_weekly_duty_days(self):
+        """Reject a weekly duty days value outside 0 to 7.
+
+        :raises ValidationError: when the condition method returns False
+        """
+        for record in self.sudo():
+            if not record._check_weekly_duty_days_condition():
+                error_message = (
+                    _(
+                        """
+Context: Create or update a duty roster line
+Database ID: %s
+Problem: Duty Days per Week is outside the range 0 to 7
+Solution: Set Duty Days per Week between 0 and 7
 """
                     )
                     % (record.id,)
